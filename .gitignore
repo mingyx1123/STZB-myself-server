@@ -1,0 +1,36 @@
+# Production access notes and local environment secrets
+/SERVER-ACCESS.md
+.env
+.env.*
+!.env.example
+stzb.env
+*.pem
+*.key
+
+# Runtime state, imported data, backups, real capture corpora, and build diagnostics
+/data/
+/backups/
+/build/
+/tests/data/parity/
+*.db
+*.db-shm
+*.db-wal
+*.apk
+*.log
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Temporary and editor files
+*.tmp
+*.bak
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+[Unit]
+Description=STZB server (battle ingest + snapshot)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/stzb-server
+Environment=STZB_SERVER_HOST=0.0.0.0
+Environment=STZB_SERVER_PORT=8790
+Environment=STZB_SERVER_DATA=/opt/stzb-server/data
+EnvironmentFile=-/opt/stzb-server/stzb.env
+ExecStart=/usr/bin/python3 -m stzb_server.app --host 0.0.0.0 --port 8790
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
